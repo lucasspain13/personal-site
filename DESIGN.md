@@ -159,4 +159,4 @@ Sections, project rows, and diagrams have square corners. The monogram, filters,
 - The sticky masthead keeps the monogram and theme toggle visible when navigation collapses. Escape closes Menu and returns focus to its button.
 - Work filters mark the active category with an accent fill. The Unified Dealer Assistant leads with a diagram of Sales and Aftermarket feeding one assistant for dealer applications. Featured products show bullets directly. The broader index shows a short summary and any links up front. Longer technical details open in place, with a plus that rotates 45 degrees.
 - Contact fields retain visible labels. Invalid fields pair a border change with an inline message. The submit button uses a muted fill while disabled.
-- Keyboard focus uses a `2px` outline with a `4px` offset, switching to white on the hero. Reduced motion disables smooth scrolling and the disclosure animation.
+- Keyboard focus uses a `2px` outline with a `4px` offset, switching to white on the hero. Anchor navigation scrolls immediately and clears the sticky masthead. Reduced motion disables the disclosure animation.

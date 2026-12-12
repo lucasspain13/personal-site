@@ -94,6 +94,56 @@ test.describe('legacy section links', () => {
 	}
 });
 
+test.describe('direct featured project links', () => {
+	for (const [id, title] of [
+		['dealer-ai', 'Unified Dealer Assistant'],
+		['dealer-assistant', 'Dealer Assistant'],
+		['realtime-sales', 'Joe, the Virtual Sales Representative']
+	]) {
+		test(`shows ${title} below the header on a cold visit`, async ({ browser, baseURL }) => {
+			const directPage = await browser.newPage({
+				baseURL,
+				viewport: { width: 1440, height: 900 },
+				colorScheme: 'dark',
+				javaScriptEnabled: true,
+				reducedMotion: 'no-preference'
+			});
+			try {
+				// Let the browser attempt the fragment scroll while hydration and fonts are loading.
+				await directPage.route('**/*', async (route) => {
+					const resource = route.request().resourceType();
+					const delay = { script: 45, font: 23, image: 23 }[resource];
+					if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+					await route.continue();
+				});
+				await directPage.goto(`/#${id}`, { waitUntil: 'networkidle' });
+				await directPage.evaluate(() => document.fonts.ready);
+				const heading = directPage
+					.locator(`#${id}`)
+					.getByRole('heading', { name: title, exact: true });
+				await expect
+					.poll(() =>
+						heading.evaluate((element) => {
+							const { top, bottom } = element.getBoundingClientRect();
+							const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+							const viewport = window.innerHeight;
+							return {
+								top,
+								bottom,
+								header,
+								viewport,
+								clear: top >= header - 1 && bottom <= viewport
+							};
+						})
+					)
+					.toMatchObject({ clear: true });
+			} finally {
+				await directPage.close();
+			}
+		});
+	}
+});
+
 test.describe('hero', () => {
 	test('introduces Lucas Spain', async ({ page }) => {
 		const hero = page.locator('#hero');

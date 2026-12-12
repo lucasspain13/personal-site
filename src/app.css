@@ -30,7 +30,6 @@
 	background: var(--page);
 	color: var(--text);
 	scroll-padding-top: 6rem;
-	scroll-behavior: smooth;
 	scrollbar-color: var(--field-border) var(--page);
 }
 
@@ -158,10 +157,4 @@ img {
 	width: 1em;
 	height: 1em;
 	flex: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	:root {
-		scroll-behavior: auto;
-	}
 }
