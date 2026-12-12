@@ -228,7 +228,7 @@ export const experience: Experience[] = [
 	},
 	{
 		period: 'Jun 2022–Dec 2024',
-		title: 'Software Engineer',
+		title: 'ITDP',
 		organization: 'John Deere',
 		bullets: [
 			'Joined through the Information Technology Development Program',
