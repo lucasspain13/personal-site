@@ -8,7 +8,7 @@ describe('Footer', () => {
 		expect(screen.getByText(`© ${new Date().getFullYear()} Lucas Spain`)).toBeInTheDocument();
 	});
 
-	it('links to GitHub, LinkedIn, and the site source', () => {
+	it('links to the GitHub and LinkedIn profiles and omits the site source link', () => {
 		render(Footer);
 
 		expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
@@ -19,9 +19,6 @@ describe('Footer', () => {
 			'href',
 			'https://www.linkedin.com/in/lucas-spain-24189715a'
 		);
-		expect(screen.getByRole('link', { name: 'Site source' })).toHaveAttribute(
-			'href',
-			'https://github.com/lucasspain13/personal-site'
-		);
+		expect(screen.queryByRole('link', { name: 'Site source' })).toBeNull();
 	});
 });

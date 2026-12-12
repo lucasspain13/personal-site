@@ -10,7 +10,6 @@
 		<nav aria-label="Elsewhere">
 			<a href={profile.github}>GitHub</a>
 			<a href={profile.linkedin}>LinkedIn</a>
-			<a href={`${profile.github}/personal-site`}>Site source</a>
 			<a href="#hero" class="mobile-top">Back to top</a>
 		</nav>
 	</div>
