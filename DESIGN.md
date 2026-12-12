@@ -138,7 +138,7 @@ The white-sweater portrait is Lucas’s original photo from `lucasspain13/person
 
 ## Typography
 
-The display size is for the name. The role uses balanced wrapping and drops to `1rem` at `22rem`. Section headings use the headline scale, and project titles use the title scale with a larger size for the lead project. Body copy is capped at `70ch`, with the hero introduction at `35ch`. The experience dates use tabular figures.
+The display size is for the name. The role uses balanced wrapping and drops to `1rem` at `22rem`. Section headings use the headline scale, and project titles use the title scale with a larger size for the lead project. Body copy is capped at `70ch`, with the hero’s two focus bullets at `40ch`. The experience dates use tabular figures.
 
 ## Layout
 
@@ -157,6 +157,6 @@ Sections, project rows, and diagrams have square corners. The monogram, filters,
 ## Components
 
 - The sticky masthead keeps the monogram and theme toggle visible when navigation collapses. Escape closes Menu and returns focus to its button.
-- Work filters wrap as needed and show the active category with an accent fill. Project disclosures open in place. A plus rotates 45 degrees on open, and opening the lead project traces the route through the diagram.
+- Work filters mark the active category with an accent fill. The Unified Dealer Assistant leads with a diagram of Sales and Aftermarket feeding one assistant for dealer applications. Featured products show bullets directly. The broader index shows a short summary and any links up front. Longer technical details open in place, with a plus that rotates 45 degrees.
 - Contact fields retain visible labels. Invalid fields pair a border change with an inline message. The submit button uses a muted fill while disabled.
-- Keyboard focus uses a `2px` outline with a `4px` offset, switching to white on the hero. Reduced motion disables smooth scrolling and the disclosure and diagram animations.
+- Keyboard focus uses a `2px` outline with a `4px` offset, switching to white on the hero. Reduced motion disables smooth scrolling and the disclosure animation.

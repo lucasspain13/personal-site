@@ -8,9 +8,13 @@
 		<div id="about" class="copy">
 			<h1 id="hero-heading">{profile.name}</h1>
 			<p class="role">{profile.title} at {profile.employer}</p>
-			<p class="summary">{profile.intro}</p>
+			<ul class="summary">
+				{#each profile.intro as focus}
+					<li>{focus}</li>
+				{/each}
+			</ul>
 			<a class="work-link" href="#projects">
-				View my work
+				View work
 				<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
 					<path d="M10 3v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
 				</svg>
@@ -91,11 +95,22 @@
 	}
 
 	.summary {
-		max-width: 35ch;
+		display: grid;
+		gap: 0.2rem;
+		max-width: 40ch;
 		margin-block-start: 1.2rem;
+		padding-inline-start: 1.1rem;
 		font-size: clamp(1.04rem, 1.65vw, 1.31rem);
 		line-height: 1.52;
 		color: var(--hero-muted);
+	}
+
+	.summary li {
+		text-wrap: balance;
+	}
+
+	.summary li::marker {
+		color: var(--signal-node);
 	}
 
 	.work-link {

@@ -9,7 +9,7 @@
 			<dl>
 				<div id="skills">
 					<dt>Current work</dt>
-					<dd>FastMCP, service integration, and agent deployment.</dd>
+					<dd>FastMCP, service integration, and agent deployment</dd>
 				</div>
 				<div>
 					<dt>Education</dt>
@@ -24,10 +24,11 @@
 					<p class="period">{role.period}</p>
 					<h3>{role.title}</h3>
 					<p class="organization">{role.organization}</p>
-					<p class="description">{role.summary}</p>
-					{#each role.details ?? [] as detail}
-						<p class="description additional">{detail}</p>
-					{/each}
+					<ul class="description">
+						{#each role.bullets as bullet}
+							<li>{bullet}</li>
+						{/each}
+					</ul>
 				</li>
 			{/each}
 		</ol>
@@ -76,7 +77,7 @@
 		list-style: none;
 	}
 
-	li {
+	ol > li {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 0.75rem;
@@ -84,7 +85,7 @@
 		border-top: 1px solid var(--line);
 	}
 
-	li:last-child {
+	ol > li:last-child {
 		border-bottom: 1px solid var(--line);
 	}
 
@@ -110,12 +111,15 @@
 	}
 
 	.description {
+		display: grid;
 		grid-column: 1 / -1;
-		margin-block-start: 0.45rem;
+		gap: 0.18rem;
+		margin-block-start: 0.5rem;
+		padding-inline-start: 1.1rem;
 	}
 
-	.description.additional {
-		margin-block-start: 0.25rem;
+	.description li::marker {
+		color: var(--accent);
 	}
 
 	@media (max-width: 52rem) {
@@ -130,7 +134,7 @@
 
 	@media (max-width: 31rem) {
 		dl,
-		li {
+		ol > li {
 			grid-template-columns: 1fr;
 		}
 

@@ -41,6 +41,13 @@ test.describe('page shell', () => {
 		}
 	});
 
+	test('omits first-person wording, including in collapsed content', async ({ page }) => {
+		const copy = await page
+			.locator('header, main, main li, main p, main summary, footer')
+			.allTextContents();
+		expect(copy.join(' ')).not.toMatch(/\b(?:i|me|my|mine|myself|we|our|ours|ourselves)\b/i);
+	});
+
 	test('header links target the section anchors', async ({ page }) => {
 		const nav = page.locator('header nav');
 		for (const [name, target] of [
@@ -89,10 +96,13 @@ test.describe('legacy section links', () => {
 
 test.describe('hero', () => {
 	test('introduces Lucas Spain', async ({ page }) => {
+		const hero = page.locator('#hero');
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lucas Spain');
 		await expect(
-			page.locator('#hero').getByText('Staff Software Engineer at John Deere', { exact: true })
+			hero.getByText('Staff Software Engineer at John Deere', { exact: true })
 		).toBeVisible();
+		await expect(hero.getByRole('listitem').filter({ hasText: /AI enablement/ })).toBeVisible();
+		await expect(hero.getByRole('listitem').filter({ hasText: /FastMCP/ })).toBeVisible();
 	});
 
 	test('omits a résumé download, job-search language, and the old title', async ({ page }) => {
@@ -122,6 +132,7 @@ test('distinguishes the current Staff role from the previous Senior role', async
 		});
 		await expect(role).toContainText(period);
 		await expect(role).toContainText('John Deere · AI Solutions');
+		await expect(role.getByRole('list')).toBeVisible();
 	}
 });
 
@@ -152,28 +163,34 @@ test.describe('projects', () => {
 		await page.keyboard.press('Space');
 
 		await expect(ai).toHaveAttribute('aria-pressed', 'true');
-		await expect(projects.getByText('Unified Dealer Assistant', { exact: true })).toBeVisible();
-		await expect(projects.getByText('Wyoming speech recognition', { exact: true })).toBeVisible();
-		await expect(projects.getByText('Pride in Motion', { exact: true })).toHaveCount(0);
+		await expect(
+			projects.getByRole('heading', { name: 'Unified Dealer Assistant', exact: true })
+		).toBeVisible();
+		await expect(
+			projects.getByRole('heading', { name: 'Wyoming speech recognition', exact: true })
+		).toBeVisible();
+		await expect(
+			projects.getByRole('heading', { name: 'Pride in Motion', exact: true })
+		).toHaveCount(0);
 	});
 
 	test('shows archive results in a category with no selected work', async ({ page }) => {
 		const projects = page.locator('#projects');
 		await projects.getByTestId('filter-Developer tools').click();
-		await expect(projects.getByText('Unified Dealer Assistant', { exact: true })).toHaveCount(0);
-		await expect(projects.getByText('AI tools and deployment', { exact: true })).toBeVisible();
+		await expect(
+			projects.getByRole('heading', { name: 'Unified Dealer Assistant', exact: true })
+		).toHaveCount(0);
+		await expect(
+			projects.getByRole('heading', { name: 'AI tools and deployment', exact: true })
+		).toBeVisible();
 	});
 
 	test('opens project details with a keyboard', async ({ page }) => {
 		const projects = page.locator('#projects');
-		const summaries = [
-			projects.getByLabel('Engineering details for Unified Dealer Assistant', { exact: true }),
-			projects.locator('summary').filter({
-				has: page.getByText('AI tools and deployment', { exact: true })
-			})
-		];
-		for (const summary of summaries) {
+		for (const title of ['Wyoming speech recognition', 'AI tools and deployment']) {
+			const summary = projects.getByLabel(`Engineering details for ${title}`, { exact: true });
 			const details = summary.locator('..');
+			await expect(details).toHaveJSProperty('open', false);
 			await summary.focus();
 			await page.keyboard.press('Enter');
 			await expect(details).toHaveJSProperty('open', true);
@@ -184,12 +201,83 @@ test.describe('projects', () => {
 
 	test('centers the current dealer project and AI enablement work', async ({ page }) => {
 		const projects = page.locator('#projects');
-		await expect(projects.getByText('Unified Dealer Assistant', { exact: true })).toBeVisible();
+		await expect(
+			projects.getByRole('heading', { name: 'Unified Dealer Assistant', exact: true })
+		).toBeVisible();
 		await expect(projects).toContainText(/FastMCP/);
 		await expect(page.getByRole('main')).toContainText(/deploy/);
 
 		// Scan textContent so collapsed project disclosures are covered too.
 		expect(await page.getByRole('main').textContent()).not.toMatch(/LangChain|LangGraph/i);
+	});
+
+	test('distinguishes the sales assistant from the unified dealer agent', async ({ page }) => {
+		const unified = page.locator('#dealer-ai');
+		const sales = page.locator('#dealer-assistant');
+		await expect(
+			unified.getByRole('heading', { name: 'Unified Dealer Assistant', exact: true })
+		).toBeVisible();
+		await expect(unified.getByText(/across dealer applications/i)).toBeVisible();
+		await expect(
+			unified.getByRole('listitem').filter({ hasText: /sales, aftermarket.*into one/i })
+		).toBeVisible();
+		await expect(
+			sales.getByRole('heading', { name: 'Dealer Assistant', exact: true })
+		).toBeVisible();
+		await expect(sales.getByText(/sales support for John Deere dealers/i)).toBeVisible();
+		await expect(
+			sales.getByRole('listitem').filter({ hasText: /equipment specification lookup/i })
+		).toBeVisible();
+		await expect(sales.getByRole('listitem').filter({ hasText: /warranty checks/i })).toBeVisible();
+	});
+
+	test('identifies the pilots and describes the avatar pipeline', async ({ page }) => {
+		const avatar = page.locator('#realtime-sales');
+		await expect(
+			avatar.getByRole('heading', { name: 'Joe, the Virtual Sales Representative' })
+		).toBeVisible();
+		await expect(avatar.getByText('Dealership pilot', { exact: true })).toBeVisible();
+		await expect(avatar.getByText(/HeyGen avatar/i)).toBeVisible();
+		await expect(
+			avatar.getByRole('listitem').filter({ hasText: /WebRTC.*Silero VAD/ })
+		).toBeVisible();
+		await expect(
+			avatar
+				.getByRole('listitem')
+				.filter({ hasText: /Vostok.*facial tracking and speech detection/ })
+		).toBeVisible();
+		await expect(
+			avatar.getByRole('listitem').filter({ hasText: /OpenAI.*avatar.*speech/ })
+		).toBeVisible();
+
+		const opsRoom = page.locator('#ops-room');
+		await expect(opsRoom.getByRole('heading', { name: 'Ops Room' })).toBeVisible();
+		await expect(
+			opsRoom.getByText('Experimental pilot · No launch', { exact: true })
+		).toBeVisible();
+	});
+
+	test('shows the expanded project index and links to public work without embeds', async ({
+		page
+	}) => {
+		const projects = page.locator('#projects');
+		for (const name of ['Build & Price', 'Completions API', 'Francois, the GitHub bot']) {
+			await expect(projects.getByRole('heading', { name, exact: true })).toBeVisible();
+		}
+		await expect(projects.getByText(/exposed tool calling and structured output/i)).toBeVisible();
+		await expect(
+			projects.getByRole('link', { name: 'Deere equipment configurator' })
+		).toHaveAttribute('href', 'https://configurator.deere.com/');
+		const pride = projects.locator('#pride-in-motion');
+		await expect(pride.getByRole('link', { name: 'Visit site', exact: true })).toHaveAttribute(
+			'href',
+			'https://prideinmotion.com/'
+		);
+		await expect(pride.getByRole('link', { name: 'WQAD coverage of the league' })).toHaveAttribute(
+			'href',
+			'https://www.youtube.com/watch?v=D0dL16ZB4UQ'
+		);
+		await expect(projects.locator('iframe, video')).toHaveCount(0);
 	});
 });
 

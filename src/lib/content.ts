@@ -3,8 +3,7 @@ export const profile = {
 	title: 'Staff Software Engineer',
 	location: 'Quad Cities',
 	employer: 'John Deere',
-	intro:
-		'I help teams deploy AI agents. I build shared infrastructure and connect agents to dealer tools with FastMCP.',
+	intro: ['AI enablement and agent deployment', 'FastMCP and shared infrastructure'],
 	email: 'lnsjds@gmail.com',
 	github: 'https://github.com/lucasspain13',
 	linkedin: 'https://www.linkedin.com/in/lucas-spain-24189715a'
@@ -20,7 +19,8 @@ export type Project = {
 	category: Category;
 	affiliation: string;
 	summary: string;
-	details?: string[];
+	bullets?: string[];
+	status?: string;
 	methods?: string[];
 	links?: { label: string; href: string }[];
 	featured?: boolean;
@@ -33,38 +33,131 @@ export const projects: Project[] = [
 		category: 'AI systems',
 		affiliation: 'John Deere',
 		featured: true,
-		summary:
-			'I’m bringing several specialized agents together in one assistant for John Deere dealers. It’s designed to work across the applications dealers already use.',
-		details: [
-			'A dealer should be able to ask a question without first deciding which agent handles it.',
-			'In the earlier Dealer Assistant, I shortened warranty lookups by pulling the relevant equipment record into the conversation.',
-			'I turned feedback on earlier answers into regression tests for the move to one assistant.'
+		summary: 'One assistant across dealer applications',
+		bullets: [
+			'Merged separate agents for Sales, Aftermarket, and other product areas into one',
+			'Turned dealer feedback into regression tests'
 		]
+	},
+	{
+		slug: 'dealer-assistant',
+		title: 'Dealer Assistant',
+		category: 'AI systems',
+		affiliation: 'John Deere',
+		featured: true,
+		summary: 'Sales support for John Deere dealers',
+		bullets: [
+			'Added equipment specification lookup to dealer chat',
+			'Faster warranty checks using equipment records'
+		]
+	},
+	{
+		slug: 'realtime-sales',
+		title: 'Joe, the Virtual Sales Representative',
+		category: 'AI systems',
+		affiliation: 'John Deere',
+		status: 'Dealership pilot',
+		featured: true,
+		summary: 'AI sales kiosk with a HeyGen avatar and live salesperson handoff',
+		bullets: [
+			'Co-led development from prototype to dealership pilot',
+			'WebRTC audio and video with Silero VAD for voice activity detection',
+			'Vostok for facial tracking and speech detection',
+			'OpenAI model responses streamed back to the avatar for speech'
+		]
+	},
+	{
+		slug: 'ops-room',
+		title: 'Ops Room',
+		category: 'AI systems',
+		affiliation: 'John Deere',
+		status: 'Experimental pilot · No launch',
+		featured: true,
+		summary: 'Shared chat for dealership staff and AI agents',
+		bullets: [
+			'Enabled agents to exchange messages in the chat',
+			'Routed staff questions to agents without requiring an explicit mention'
+		]
+	},
+	{
+		slug: 'build-and-price',
+		title: 'Build & Price',
+		category: 'Web applications',
+		affiliation: 'John Deere',
+		summary: 'Equipment configuration web app',
+		bullets: ['Merged three React frontends into one app with shared state and faster first paint'],
+		methods: ['React'],
+		links: [{ label: 'Deere equipment configurator', href: 'https://configurator.deere.com/' }]
+	},
+	{
+		slug: 'agent-platform',
+		title: 'AI tools and deployment',
+		category: 'Developer tools',
+		affiliation: 'John Deere',
+		summary: 'Shared infrastructure for configuring and deploying AI agents',
+		bullets: [
+			'FastMCP integrations with existing services',
+			'MCP Apps that open interactive tool panels in dealer chat'
+		],
+		methods: ['Python', 'FastMCP', 'MCP Apps']
+	},
+	{
+		slug: 'completions-api',
+		title: 'Completions API',
+		category: 'Developer tools',
+		affiliation: 'John Deere',
+		summary: 'Internal API for model responses scoped to each request',
+		bullets: ['Exposed tool calling and structured output to internal applications']
+	},
+	{
+		slug: 'francois',
+		title: 'Francois, the GitHub bot',
+		category: 'Developer tools',
+		affiliation: 'John Deere',
+		summary: 'Automation for issue triage and pull request reviews',
+		bullets: ['Added automated retries and rollback for CI workflows'],
+		methods: ['GitHub Actions', 'AWS Lambda', 'Terraform']
+	},
+	{
+		slug: 'delivery-pipeline',
+		title: 'Automated release pipeline',
+		category: 'Developer tools',
+		affiliation: 'John Deere',
+		summary: 'Browser-tested Java releases on AWS',
+		bullets: [
+			'Cut deployment time from a day to 20 minutes',
+			'Built a pipeline that other teams reused'
+		],
+		methods: ['GitHub Actions', 'AWS', 'Playwright']
 	},
 	{
 		slug: 'pride-in-motion',
 		title: 'Pride in Motion',
 		category: 'Web applications',
 		affiliation: 'Volunteer work',
-		featured: true,
-		summary:
-			'Players can register for a season, find their next game, and check results. I build and maintain the site for this Quad Cities LGBTQIA+ sports nonprofit.',
-		details: [
-			'League volunteers can manage registrations, publish results, and update sponsor information from season to season.'
+		summary: 'League website for a Quad Cities LGBTQIA+ sports nonprofit',
+		bullets: [
+			'Season registration, schedules, and results for players',
+			'Volunteer tools to publish results and recognize season sponsors'
 		],
 		methods: ['React', 'TypeScript', 'Supabase', 'AWS'],
-		links: [{ label: 'Visit site', href: 'https://prideinmotion.com/' }]
+		links: [
+			{ label: 'Visit site', href: 'https://prideinmotion.com/' },
+			{
+				label: 'WQAD coverage of the league',
+				href: 'https://www.youtube.com/watch?v=D0dL16ZB4UQ'
+			}
+		]
 	},
 	{
 		slug: 'wyoming',
 		title: 'Wyoming speech recognition',
 		category: 'AI systems',
 		affiliation: 'Open source',
-		featured: true,
-		summary:
-			'I extended an open-source Wyoming speech server to attach a speaker label to the transcript when it recognizes an enrolled voice.',
-		details: [
-			'Parakeet transcribes the audio, and speaker matching runs locally against enrolled voice embeddings.'
+		summary: 'Local transcription with speaker identification',
+		bullets: [
+			'Switched transcription to NVIDIA NeMo Parakeet',
+			'Added speaker labels matched against locally enrolled voice embeddings'
 		],
 		methods: ['Python', 'NeMo Parakeet', 'Wyoming protocol'],
 		links: [
@@ -75,53 +168,24 @@ export const projects: Project[] = [
 		]
 	},
 	{
-		slug: 'agent-platform',
-		title: 'AI tools and deployment',
-		category: 'Developer tools',
-		affiliation: 'John Deere',
-		summary:
-			'FastMCP gives agents a way to use tools from existing services. I build those connections and work on how agents are configured and deployed.',
-		details: [
-			'Some tools open a panel people can use right in the conversation. I built those integrations with MCP Apps.'
-		],
-		methods: ['Python', 'FastMCP', 'MCP Apps']
-	},
-	{
-		slug: 'realtime-sales',
-		title: 'Dealership voice kiosk',
-		category: 'AI systems',
-		affiliation: 'John Deere',
-		summary:
-			'The kiosk answers equipment questions and can hand the conversation to a salesperson. I co-led the work from prototype to dealership pilot.',
-		methods: ['React', 'WebRTC', 'Speech synthesis']
-	},
-	{
 		slug: 'local-voice',
 		title: 'Luna for Home Assistant',
 		category: 'AI systems',
 		affiliation: 'Personal project',
-		summary:
-			'I built Luna so Home Assistant can handle everyday voice commands locally and pass ambiguous requests to a language model under the same device permissions.',
-		details: ['I test command matching and ambiguous requests with simulated devices.'],
+		summary: 'Local voice control for Home Assistant',
+		bullets: [
+			'Added a model fallback for ambiguous requests within existing device permissions',
+			'Tested command routing with simulated devices'
+		],
 		methods: ['Home Assistant Assist', 'Python', 'Conversation routing']
-	},
-	{
-		slug: 'delivery-pipeline',
-		title: 'Automated release pipeline',
-		category: 'Developer tools',
-		affiliation: 'John Deere',
-		summary:
-			'I cut deployment time from a day to 20 minutes by automating browser tests and releases for a Java application on AWS.',
-		details: ['Other teams reused the pipeline.'],
-		methods: ['GitHub Actions', 'AWS', 'Playwright']
 	},
 	{
 		slug: 'print-workbench',
 		title: '3D print workbench',
 		category: 'Web applications',
 		affiliation: 'Personal project',
-		summary:
-			'I built a phone-friendly workspace for multi-material 3D prints. Each plate keeps its own model, material settings, and toolpath preview.'
+		summary: 'Mobile workbench for multi-material 3D prints',
+		bullets: ['Built per-plate storage for models, material settings, and toolpath previews']
 	}
 ];
 
@@ -129,8 +193,7 @@ type Experience = {
 	period: string;
 	title: string;
 	organization: string;
-	summary: string;
-	details?: string[];
+	bullets: string[];
 };
 
 export const experience: Experience[] = [
@@ -138,36 +201,49 @@ export const experience: Experience[] = [
 		period: 'Dec 2026–present',
 		title: 'Staff Software Engineer',
 		organization: 'John Deere · AI Solutions',
-		summary:
-			'My focus is AI enablement. I work on Unified Dealer Assistant and build the shared infrastructure teams use to deploy agents.'
+		bullets: [
+			'AI enablement and shared deployment infrastructure',
+			'FastMCP integrations for dealer tools',
+			'Unified Dealer Assistant across dealer applications'
+		]
 	},
 	{
 		period: 'Sep 2025–Dec 2026',
 		title: 'Senior Software Engineer',
 		organization: 'John Deere · AI Solutions',
-		summary:
-			'I brought interactive tools into dealer chat and used feedback on past answers to expand regression coverage.',
-		details: ['I taught agent development workshops and mentored engineers and interns.']
+		bullets: [
+			'Interactive tools in dealer chat through MCP Apps',
+			'Regression tests drawn from feedback on earlier answers',
+			'Agent development workshops and mentoring for engineers and interns'
+		]
 	},
 	{
 		period: 'Dec 2024–Sep 2025',
 		title: 'Software Engineer',
 		organization: 'John Deere',
-		summary:
-			'I built retrieval and product workflows for the Dealer Assistant and co-led a voice kiosk pilot for equipment sales.'
+		bullets: [
+			'Dealer Assistant sales workflows and equipment information retrieval',
+			'Co-led the Virtual Sales Representative pilot'
+		]
 	},
 	{
 		period: 'Jun 2022–Dec 2024',
 		title: 'Software Engineer',
 		organization: 'John Deere',
-		summary:
-			'I joined through the Information Technology Development Program. In Order Management, I brought separate React frontends into one product configuration application and built an automated release pipeline.'
+		bullets: [
+			'Joined through the Information Technology Development Program',
+			'Consolidated React frontends for Build & Price',
+			'Automated browser tests and AWS releases'
+		]
 	},
 	{
 		period: '2021–2022',
 		title: 'Graduate Teaching Assistant',
 		organization: 'University of Iowa',
-		summary: 'I led undergraduate programming and logic labs and gave feedback on student work.'
+		bullets: [
+			'Led undergraduate programming and logic labs',
+			'Reviewed and gave feedback on student work'
+		]
 	}
 ];
 

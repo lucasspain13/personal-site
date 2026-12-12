@@ -2,46 +2,33 @@
 	import type { Project } from '$lib/content';
 
 	export let project: Project;
-	export let lead = false;
+	export let variant: 'lead' | 'feature' | 'index' = 'feature';
 </script>
 
-<article class:lead>
-	<div class="story">
+<article id={project.slug} class={variant}>
+	<div class="identity">
 		<h3>{project.title}</h3>
-		<p class="affiliation">{project.affiliation}</p>
+		<p class="affiliation">
+			{project.affiliation}
+			{#if project.status}
+				<span aria-hidden="true"> · </span><span class="status">{project.status}</span>
+			{/if}
+		</p>
+	</div>
+
+	<div class="story">
 		<p class="summary">{project.summary}</p>
 
-		{#if lead && project.details?.length}
-			<details>
-				<summary aria-label={`Engineering details for ${project.title}`}>
-					Engineering details
-					<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
-						<path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="1.4" />
-					</svg>
-				</summary>
-				<div class="detail-body">
-					{#each project.details as paragraph}
-						<p>{paragraph}</p>
-					{/each}
-				</div>
-			</details>
-		{:else}
-			{#each project.details ?? [] as paragraph}
-				<p class="secondary-detail">{paragraph}</p>
-			{/each}
-			{#if project.slug === 'wyoming'}
-				<figure class="flow">
-					<span>Audio</span>
-					<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
-						<path d="M2 8h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" />
-					</svg>
-					<span>Transcribe and match</span>
-					<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
-						<path d="M2 8h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" />
-					</svg>
-					<span>Speaker-labeled transcript</span>
-				</figure>
-			{/if}
+		{#if project.bullets?.length && (variant !== 'index' || project.bullets.length === 1)}
+			<ul class="points">
+				{#each project.bullets as bullet}
+					<li>{bullet}</li>
+				{/each}
+			</ul>
+		{/if}
+
+		{#if project.methods?.length}
+			<p class="methods">{project.methods.join(' · ')}</p>
 		{/if}
 
 		{#if project.links?.length}
@@ -61,57 +48,91 @@
 				{/each}
 			</div>
 		{/if}
+
+		{#if variant === 'index' && ((project.bullets?.length ?? 0) > 1 || project.slug === 'wyoming')}
+			<details>
+				<summary aria-label={`Engineering details for ${project.title}`}>
+					Engineering details
+					<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+						<path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="1.4" />
+					</svg>
+				</summary>
+				<div class="detail-body">
+					{#if project.bullets?.length}
+						<ul class="points">
+							{#each project.bullets as bullet}
+								<li>{bullet}</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if project.slug === 'wyoming'}
+						<figure class="flow">
+							<span>Audio</span>
+							<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+								<path
+									d="M2 8h15m-5-5 5 5-5 5"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.4"
+								/>
+							</svg>
+							<span>Transcribe and match</span>
+							<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+								<path
+									d="M2 8h15m-5-5 5 5-5 5"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.4"
+								/>
+							</svg>
+							<span>Speaker-labeled transcript</span>
+						</figure>
+					{/if}
+				</div>
+			</details>
+		{/if}
 	</div>
 
-	{#if lead}
+	{#if variant === 'lead'}
 		<figure class="diagram">
-			<svg viewBox="0 0 480 184" aria-hidden="true" role="presentation" fill="none">
-				<path
-					d="M28 32h74c52 0 72 60 135 60M28 72h83c40 0 65 20 126 20M28 112h83c40 0 65-20 126-20M28 152h74c52 0 72-60 135-60"
-					stroke="var(--diagram-wire)"
-					stroke-width="1.2"
-					vector-effect="non-scaling-stroke"
-				/>
-				<path
-					d="M237 92c66 0 78-50 134-50h82m-216 50h216M237 92c66 0 78 50 134 50h82"
-					stroke="var(--diagram-accent)"
-					stroke-width="1.35"
-					vector-effect="non-scaling-stroke"
-				/>
-				<path
-					class="trace"
-					d="M237 92c66 0 78-50 134-50h82m-216 50h216M237 92c66 0 78 50 134 50h82"
-					pathLength="100"
-					stroke="var(--diagram-accent)"
-					stroke-width="2.5"
-					vector-effect="non-scaling-stroke"
-				/>
-
-				<g fill="var(--diagram-surface)" stroke="var(--diagram-wire)" stroke-width="1.5">
-					<circle cx="28" cy="32" r="4" />
-					<circle cx="28" cy="72" r="4" />
-					<circle cx="28" cy="112" r="4" />
-					<circle cx="28" cy="152" r="4" />
-				</g>
-				<g fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5">
-					<circle cx="453" cy="42" r="4" />
-					<circle cx="453" cy="92" r="4" />
-					<circle cx="453" cy="142" r="4" />
-				</g>
-				<circle
-					cx="237"
-					cy="92"
-					r="15"
-					fill="var(--diagram-surface)"
-					stroke="var(--diagram-accent)"
-					stroke-width="1.4"
-				/>
-				<circle cx="237" cy="92" r="6" fill="var(--diagram-accent)" />
-			</svg>
+			<div class="pathway" aria-hidden="true">
+				<svg viewBox="0 0 480 152" aria-hidden="true" fill="none">
+					<path
+						d="M28 37h80c52 0 74 39 130 39M28 115h80c52 0 74-39 130-39"
+						stroke="var(--diagram-wire)"
+						stroke-width="1.35"
+						vector-effect="non-scaling-stroke"
+					/>
+					<path
+						d="M237 76h210m-10-10 10 10-10 10"
+						stroke="var(--diagram-accent)"
+						stroke-width="1.35"
+						vector-effect="non-scaling-stroke"
+					/>
+					<g fill="var(--diagram-surface)" stroke="var(--diagram-wire)" stroke-width="1.5">
+						<circle cx="28" cy="37" r="4" />
+						<circle cx="28" cy="115" r="4" />
+					</g>
+					<circle
+						cx="237"
+						cy="76"
+						r="15"
+						fill="var(--diagram-surface)"
+						stroke="var(--diagram-accent)"
+						stroke-width="1.4"
+					/>
+					<circle cx="237" cy="76" r="6" fill="var(--diagram-accent)" />
+				</svg>
+				<span class="sales">Sales</span>
+				<span class="aftermarket">Aftermarket</span>
+			</div>
 			<figcaption>
-				<span>Multiple agents</span>
-				<span>One assistant</span>
-				<span>Dealer applications</span>
+				<span class="diagram-description">
+					Sales and Aftermarket feed into Unified Dealer Assistant for use across dealer
+					applications.
+				</span>
+				<span class="assistant-label" aria-hidden="true">Unified Dealer Assistant</span>
+				<span class="apps-label" aria-hidden="true">Dealer applications</span>
 			</figcaption>
 		</figure>
 	{/if}
@@ -119,47 +140,101 @@
 
 <style>
 	article {
-		padding-block: 1.5rem 1.25rem;
-	}
-
-	article.lead {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
 		align-items: start;
-		gap: clamp(1.5rem, 5.4vw, 4.8rem);
-		padding-block: 2.15rem 2.35rem;
+		column-gap: clamp(2rem, 6vw, 5.25rem);
+		padding-block: 1.55rem 1.7rem;
 		border-top: 1px solid var(--line);
 	}
 
-	.affiliation {
-		margin-block-start: 0.65rem;
-		color: var(--muted);
-		font-size: 0.89rem;
-		font-weight: 630;
+	article.lead {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 0.65rem;
+		padding-block: 2.15rem 2.35rem;
+	}
+
+	.lead .story {
+		grid-column: 1;
+		grid-row: 2;
 	}
 
 	h3 {
 		font-size: clamp(1.65rem, 2.9vw, 2.22rem);
-		text-wrap: balance;
+		text-wrap: pretty;
 	}
 
 	.lead h3 {
 		font-size: clamp(2.25rem, 4.3vw, 3.45rem);
 	}
 
-	.summary {
-		margin-block-start: 0.65rem;
+	.affiliation {
+		margin-block-start: 0.4rem;
 		color: var(--muted);
-		font-size: clamp(1rem, 1.2vw, 1.1rem);
+		font-size: 0.89rem;
+		font-weight: 630;
 	}
 
-	.secondary-detail {
-		margin-block-start: 0.5rem;
+	.status {
+		color: var(--accent);
+	}
+
+	.summary {
+		font-size: clamp(1rem, 1.3vw, 1.12rem);
+		font-weight: 600;
+		line-height: 1.42;
+	}
+
+	.points,
+	.methods,
+	.detail-body {
 		color: var(--muted);
+	}
+
+	.points {
+		display: grid;
+		gap: 0.22rem;
+		margin-block-start: 0.5rem;
+		padding-inline-start: 1.1rem;
+	}
+
+	.points li::marker {
+		color: var(--accent);
+	}
+
+	.methods {
+		margin-block-start: 0.65rem;
+		font-size: 0.89rem;
+		font-weight: 620;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.2rem;
+		margin-block-start: 0.25rem;
+	}
+
+	.links a {
+		min-height: 2.75rem;
+		font-size: 0.94rem;
+	}
+
+	.index {
+		padding-block: 1.08rem 1.16rem;
+	}
+
+	.index h3 {
+		font-size: clamp(1.16rem, 2.2vw, 1.47rem);
+	}
+
+	.index .summary {
+		font-size: 1rem;
+		font-weight: 500;
 	}
 
 	details {
-		margin-block-start: 0.55rem;
+		margin-block-start: 0.25rem;
 	}
 
 	summary {
@@ -169,7 +244,8 @@
 		align-items: center;
 		gap: 0.4rem;
 		color: var(--accent);
-		font-weight: 675;
+		font-size: 0.94rem;
+		font-weight: 665;
 		list-style: none;
 	}
 
@@ -186,37 +262,11 @@
 		transform: rotate(45deg);
 	}
 
-	.detail-body {
-		max-width: 68ch;
-		padding-block: 0.1rem 0.4rem;
-		color: var(--muted);
-	}
-
-	.detail-body p + p {
-		margin-block-start: 0.65rem;
-	}
-
-	.trace {
-		opacity: 0;
+	.detail-body .points {
+		margin-block-start: 0;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		article:has(details[open]) .trace {
-			animation: follow-signal 620ms var(--ease);
-		}
-
-		@keyframes follow-signal {
-			from {
-				opacity: 0.85;
-				stroke-dasharray: 7 100;
-			}
-
-			to {
-				opacity: 0;
-				stroke-dasharray: 100 0;
-			}
-		}
-
 		summary svg {
 			transition: transform 220ms var(--ease);
 		}
@@ -233,49 +283,73 @@
 		}
 	}
 
-	.links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
-		margin-block-start: 0.5rem;
-	}
-
-	.links a {
-		min-height: 2.125rem;
-	}
-
 	.diagram {
 		--diagram-surface: var(--tint);
 		--diagram-wire: #6478c8;
 		--diagram-accent: var(--accent);
+		grid-column: 2;
+		grid-row: 1 / 3;
+		align-self: center;
 		overflow: hidden;
 		padding: clamp(0.65rem, 2.4vw, 1.4rem) clamp(0.8rem, 2.4vw, 1.65rem) clamp(1rem, 2.5vw, 1.65rem);
 		background: var(--diagram-surface);
 	}
 
-	.diagram > svg {
+	.pathway {
+		position: relative;
+	}
+
+	.pathway svg {
 		display: block;
 		width: 100%;
 		height: auto;
 	}
 
+	.pathway span {
+		position: absolute;
+		inset-inline-start: 0;
+		translate: 0 calc(-100% - 0.2rem);
+		color: var(--text);
+		font-size: clamp(0.72rem, 1.2vw, 0.92rem);
+		font-weight: 680;
+		line-height: 1.15;
+	}
+
+	.sales {
+		inset-block-start: 24.3%;
+	}
+
+	.aftermarket {
+		inset-block-start: 75.7%;
+	}
+
 	figcaption {
 		display: grid;
-		grid-template-columns: 1fr 1fr 1fr;
-		gap: 0.2rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.45rem;
 		color: var(--text);
-		font-size: clamp(0.7rem, 1.25vw, 0.92rem);
+		font-size: clamp(0.72rem, 1.2vw, 0.92rem);
 		font-weight: 680;
-		line-height: 1.25;
+		line-height: 1.24;
 	}
 
-	figcaption span:nth-child(2) {
-		justify-self: center;
+	.diagram-description {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.assistant-label {
+		grid-column: 2;
 		color: var(--accent);
+		text-align: center;
 	}
 
-	figcaption span:last-child {
-		justify-self: end;
+	.apps-label {
+		grid-column: 3;
 		text-align: right;
 	}
 
@@ -284,32 +358,51 @@
 		grid-template-columns: auto 1rem auto 1rem minmax(0, 1fr);
 		align-items: center;
 		gap: 0.35rem;
-		margin-block: 0.8rem 0.3rem;
-		padding-block: 0.35rem;
+		margin-block: 0.55rem 0.15rem;
+		padding-block: 0.25rem;
 		font-size: 0.875rem;
 		font-weight: 640;
 		line-height: 1.25;
 	}
 
 	.flow svg {
-		flex: none;
 		color: var(--accent);
 	}
 
 	@media (max-width: 45rem) {
+		.points li {
+			text-wrap: balance;
+		}
+
+		article,
 		article.lead {
 			grid-template-columns: 1fr;
-			gap: 1.25rem;
-			padding-block: 1.45rem 1.65rem;
+			gap: 0.65rem;
+			padding-block: 1.3rem 1.45rem;
+		}
+
+		article.index {
+			gap: 0.55rem;
+			padding-block: 1rem 1.12rem;
+		}
+
+		.lead .story,
+		.diagram {
+			grid-column: auto;
+			grid-row: auto;
+		}
+
+		.diagram {
+			margin-block-start: 0.5rem;
 		}
 	}
 
 	@media (max-width: 35rem) {
 		.lead h3 {
 			font-size: clamp(1.65rem, 8.3vw, 2.25rem);
-			text-wrap: pretty;
 		}
 	}
+
 	@media (max-width: 23.75rem) {
 		.flow {
 			grid-template-columns: 1fr;

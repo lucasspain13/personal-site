@@ -1,7 +1,7 @@
 # lucas-spain.com
 
-Lucas Spain is a Staff Software Engineer at John Deere. His portfolio covers the Unified
-Dealer Assistant, AI enablement with FastMCP, and the infrastructure teams use to deploy agents.
+Lucas Spain is a Staff Software Engineer at John Deere. His portfolio covers Dealer Assistant,
+Unified Dealer Assistant, Build & Price, and the tools and infrastructure teams use to deploy agents.
 [Visit the portfolio](https://lucas-spain.com/).
 
 The site is a single SvelteKit route prerendered by `@sveltejs/adapter-static`.

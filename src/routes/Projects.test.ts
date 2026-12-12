@@ -8,7 +8,9 @@ describe('Projects', () => {
 		render(Projects);
 
 		expect(screen.getByTestId('filter-All')).toHaveAttribute('aria-pressed', 'true');
-		expect(screen.getByText('Unified Dealer Assistant', { exact: true })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: 'Unified Dealer Assistant' })).toBeInTheDocument();
+		expect(screen.getByText('Dealer Assistant', { exact: true })).toBeInTheDocument();
+		expect(screen.getByText('Build & Price', { exact: true })).toBeInTheDocument();
 		expect(screen.getByText('Pride in Motion', { exact: true })).toBeInTheDocument();
 		expect(screen.getByText('AI tools and deployment', { exact: true })).toBeInTheDocument();
 	});
@@ -29,8 +31,10 @@ describe('Projects', () => {
 
 		expect(screen.getByTestId('filter-AI systems')).toHaveAttribute('aria-pressed', 'true');
 		expect(screen.getByTestId('filter-All')).toHaveAttribute('aria-pressed', 'false');
-		expect(screen.getByText('Unified Dealer Assistant', { exact: true })).toBeVisible();
-		expect(screen.getByText('Dealership voice kiosk', { exact: true })).toBeVisible();
+		expect(screen.getByRole('heading', { name: 'Unified Dealer Assistant' })).toBeVisible();
+		expect(
+			screen.getByText('Joe, the Virtual Sales Representative', { exact: true })
+		).toBeVisible();
 		expect(screen.queryByText('Pride in Motion', { exact: true })).not.toBeInTheDocument();
 		expect(
 			screen.queryByText('Automated release pipeline', { exact: true })
@@ -43,11 +47,13 @@ describe('Projects', () => {
 
 		await user.click(screen.getByTestId('filter-Developer tools'));
 
-		expect(screen.queryByText('Unified Dealer Assistant', { exact: true })).not.toBeInTheDocument();
+		expect(
+			screen.queryByRole('heading', { name: 'Unified Dealer Assistant' })
+		).not.toBeInTheDocument();
 		expect(screen.getByText('AI tools and deployment', { exact: true })).toBeVisible();
 
 		await user.click(screen.getByTestId('filter-All'));
-		expect(screen.getByText('Unified Dealer Assistant', { exact: true })).toBeVisible();
+		expect(screen.getByRole('heading', { name: 'Unified Dealer Assistant' })).toBeVisible();
 	});
 
 	it('only links repositories that are public', () => {
