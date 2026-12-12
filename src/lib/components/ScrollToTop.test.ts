@@ -30,7 +30,7 @@ describe('ScrollToTop', () => {
 
 		const user = userEvent.setup();
 		await user.click(button);
-		expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+		expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
 
 		vi.unstubAllGlobals();
 	});

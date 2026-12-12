@@ -27,13 +27,6 @@ export default ts.config(
 		}
 	},
 	{
-		rules: {
-			// All {@html} usage on this site renders static, developer-authored
-			// SVG strings — no user input ever reaches it.
-			'svelte/no-at-html-tags': 'off'
-		}
-	},
-	{
 		ignores: ['build/', '.svelte-kit/', 'dist/', 'test-results/', 'playwright-report/']
 	}
 );

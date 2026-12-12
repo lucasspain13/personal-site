@@ -4,55 +4,58 @@ import { describe, expect, it } from 'vitest';
 import Projects from './Projects.svelte';
 
 describe('Projects', () => {
-	it('shows every project under the default All filter', () => {
+	it('shows selected and archive projects under the default All filter', () => {
 		render(Projects);
 
-		expect(screen.getByRole('heading', { name: /Pride in Motion/ })).toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: /Joe, the AI Avatar/ })).toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: /Scarf Pattern Generator/ })).toBeInTheDocument();
+		expect(screen.getByTestId('filter-All')).toHaveAttribute('aria-pressed', 'true');
+		expect(screen.getByText('Unified Dealer Assistant', { exact: true })).toBeInTheDocument();
+		expect(screen.getByText('Pride in Motion', { exact: true })).toBeInTheDocument();
+		expect(screen.getByText('AI tools and deployment', { exact: true })).toBeInTheDocument();
 	});
 
-	it('renders a filter tab per category plus All', () => {
+	it('renders a filter button per category plus All', () => {
 		render(Projects);
 
-		for (const category of ['All', 'Web Development', 'AI', 'Other', 'Security', 'DevOps']) {
-			expect(screen.getByTestId(`filter-${category}`)).toBeInTheDocument();
+		for (const category of ['All', 'AI systems', 'Web applications', 'Developer tools']) {
+			expect(screen.getByTestId(`filter-${category}`)).toHaveAccessibleName(category);
 		}
 	});
 
-	it('filters both personal and work projects by category', async () => {
+	it('filters featured and archive projects by category', async () => {
 		const user = userEvent.setup();
 		render(Projects);
 
-		await user.click(screen.getByTestId('filter-AI'));
+		await user.click(screen.getByTestId('filter-AI systems'));
 
-		expect(screen.getByRole('heading', { name: /Gatsby: Local Voice Assistant/ })).toBeVisible();
-		expect(screen.getByRole('heading', { name: /Dealer Assistant/ })).toBeVisible();
-		expect(screen.queryByRole('heading', { name: /Pride in Motion/ })).not.toBeInTheDocument();
-		expect(screen.queryByRole('heading', { name: /CSRF Protection/ })).not.toBeInTheDocument();
+		expect(screen.getByTestId('filter-AI systems')).toHaveAttribute('aria-pressed', 'true');
+		expect(screen.getByTestId('filter-All')).toHaveAttribute('aria-pressed', 'false');
+		expect(screen.getByText('Unified Dealer Assistant', { exact: true })).toBeVisible();
+		expect(screen.getByText('Dealership voice kiosk', { exact: true })).toBeVisible();
+		expect(screen.queryByText('Pride in Motion', { exact: true })).not.toBeInTheDocument();
+		expect(
+			screen.queryByText('Automated release pipeline', { exact: true })
+		).not.toBeInTheDocument();
 	});
 
-	it('hides the work section when no work project matches the filter', async () => {
+	it('shows archive results when no featured project matches and restores All', async () => {
 		const user = userEvent.setup();
 		render(Projects);
-		expect(screen.getByRole('heading', { name: 'From My Day Job' })).toBeInTheDocument();
 
-		await user.click(screen.getByTestId('filter-Other'));
+		await user.click(screen.getByTestId('filter-Developer tools'));
 
-		expect(screen.queryByRole('heading', { name: 'From My Day Job' })).not.toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: /Scarf Pattern Generator/ })).toBeInTheDocument();
+		expect(screen.queryByText('Unified Dealer Assistant', { exact: true })).not.toBeInTheDocument();
+		expect(screen.getByText('AI tools and deployment', { exact: true })).toBeVisible();
+
+		await user.click(screen.getByTestId('filter-All'));
+		expect(screen.getByText('Unified Dealer Assistant', { exact: true })).toBeVisible();
 	});
 
 	it('only links repositories that are public', () => {
 		render(Projects);
 
-		const codeLinks = screen.getAllByRole('link', { name: /view code/i });
-		for (const link of codeLinks) {
-			expect(link.getAttribute('href')).toMatch(/^https:\/\/github\.com\/lucasspain13\//);
-		}
-		// Private repos (e.g. Gatsby) must not expose a code link.
-		expect(codeLinks.map((link) => link.getAttribute('href'))).not.toContain(
-			'https://github.com/lucasspain13/gatsby'
-		);
+		const codeLinks = screen.getAllByRole('link', { name: /view code/i, hidden: true });
+		expect(codeLinks.map((link) => link.getAttribute('href'))).toEqual([
+			'https://github.com/lucasspain13/wyoming-faster-whisper-recognition'
+		]);
 	});
 });

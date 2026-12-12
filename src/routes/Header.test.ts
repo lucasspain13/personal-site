@@ -3,22 +3,22 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import Header from './Header.svelte';
 
-const sections = ['About', 'Skills', 'Projects', 'Experience', 'Contact'];
+const sections = [
+	['Work', '#projects'],
+	['Experience', '#experience'],
+	['Contact', '#contact']
+];
 
 describe('Header', () => {
 	it('links the brand to the hero section', () => {
 		render(Header);
-		// The brand renders "Lucas&nbsp;Spain"; \s matches the non-breaking space.
 		expect(screen.getByRole('link', { name: /Lucas\sSpain/ })).toHaveAttribute('href', '#hero');
 	});
 
 	it('renders a nav link for every section', () => {
 		render(Header);
-		for (const section of sections) {
-			expect(screen.getByRole('link', { name: section })).toHaveAttribute(
-				'href',
-				`#${section.toLowerCase()}`
-			);
+		for (const [name, hash] of sections) {
+			expect(screen.getByRole('link', { name })).toHaveAttribute('href', hash);
 		}
 	});
 
@@ -28,27 +28,28 @@ describe('Header', () => {
 
 		const toggle = screen.getByRole('button', { name: 'Toggle navigation menu' });
 		expect(toggle).toHaveAttribute('aria-expanded', 'false');
-		expect(screen.queryByRole('list')).not.toBeInTheDocument();
 
 		await user.click(toggle);
 		expect(toggle).toHaveAttribute('aria-expanded', 'true');
 		const menu = screen.getByRole('list');
-		for (const section of sections) {
-			expect(within(menu).getByRole('link', { name: section })).toBeInTheDocument();
+		expect(toggle).toHaveAttribute('aria-controls', menu.id);
+		for (const [name] of sections) {
+			expect(within(menu).getByRole('link', { name })).toBeInTheDocument();
 		}
 
-		await user.click(within(menu).getByRole('link', { name: 'About' }));
-		expect(screen.queryByRole('list')).not.toBeInTheDocument();
+		await user.click(within(menu).getByRole('link', { name: 'Work' }));
+		expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	});
 
 	it('closes the mobile menu when clicking outside it', async () => {
 		const user = userEvent.setup();
 		render(Header);
 
-		await user.click(screen.getByRole('button', { name: 'Toggle navigation menu' }));
-		expect(screen.getByRole('list')).toBeInTheDocument();
+		const toggle = screen.getByRole('button', { name: 'Toggle navigation menu' });
+		await user.click(toggle);
+		expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
 		await user.click(document.body);
-		expect(screen.queryByRole('list')).not.toBeInTheDocument();
+		expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	});
 });

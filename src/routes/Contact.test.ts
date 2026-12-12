@@ -35,17 +35,26 @@ describe('Contact', () => {
 
 		await fillForm({ Email: 'not-an-email' });
 
-		expect(screen.getByText('Please enter a valid email address')).toBeInTheDocument();
+		expect(screen.getByLabelText('Email')).toHaveAccessibleDescription(
+			/Please enter a valid email address/i
+		);
 		expect(screen.getByRole('button', { name: /send message/i })).toBeDisabled();
 	});
 
-	it('requires a message of at least 10 characters', async () => {
+	it('requires at least 10 characters after trimming the message', async () => {
 		render(Contact);
 
-		await fillForm({ Message: 'too short' });
+		const user = await fillForm({ Message: '  123456789  ' });
+		const message = screen.getByLabelText('Message');
+		const submit = screen.getByRole('button', { name: /send message/i });
+		expect(message).toHaveAccessibleDescription(/at least 10 characters/i);
+		expect(message).toHaveAttribute('minlength', '10');
+		expect(submit).toBeDisabled();
 
-		expect(screen.getByText('Message must be at least 10 characters')).toBeInTheDocument();
-		expect(screen.getByRole('button', { name: /send message/i })).toBeDisabled();
+		await user.clear(message);
+		await user.type(message, '  1234567890  ');
+		expect(message).toHaveAttribute('aria-invalid', 'false');
+		expect(submit).toBeEnabled();
 	});
 
 	it('posts to FormSubmit with the anti-spam fields in place', () => {
@@ -56,6 +65,9 @@ describe('Contact', () => {
 		expect(form).toHaveAttribute('method', 'POST');
 		expect(container.querySelector('input[name="_captcha"]')).toHaveValue('true');
 		expect(container.querySelector('input[name="_honey"]')).toBeInTheDocument();
+		expect(container.querySelector('input[name="_next"]')).toHaveValue(
+			`${window.location.origin}/?success=true#contact`
+		);
 	});
 
 	it('lists the direct contact channels', () => {
@@ -67,7 +79,11 @@ describe('Contact', () => {
 		);
 		expect(screen.getByRole('link', { name: '(563) 639-4482' })).toHaveAttribute(
 			'href',
-			'tel:5636394482'
+			'tel:+15636394482'
+		);
+		expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+			'href',
+			'https://www.linkedin.com/in/lucas-spain-24189715a'
 		);
 	});
 });

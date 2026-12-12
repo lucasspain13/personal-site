@@ -5,34 +5,28 @@
 	import Header from './Header.svelte';
 </script>
 
-<div class="flex min-h-screen w-full flex-col bg-base-100 text-base-content">
-	<a
-		href="#main"
-		class="meta absolute left-4 top-4 z-[60] -translate-y-20 border border-base-content bg-base-100 px-3 py-2 transition-transform focus:translate-y-0"
-	>
-		Skip to content
-	</a>
-
-	<Header />
-
-	<main id="main" class="w-full flex-1">
-		<slot />
-	</main>
-
-	<Footer />
-	<ScrollToTop />
-</div>
+<a href="#main" class="skip-link">Skip to content</a>
+<Header />
+<main id="main" tabindex="-1">
+	<slot />
+</main>
+<Footer />
+<ScrollToTop />
 
 <style>
-	:global(html) {
-		/* Keep anchor targets clear of the sticky header. */
-		scroll-padding-top: 4.5rem;
-		scroll-behavior: smooth;
+	.skip-link {
+		position: fixed;
+		z-index: 20;
+		top: 0.75rem;
+		left: var(--gutter);
+		padding: 0.55rem 1rem;
+		transform: translateY(-200%);
+		background: var(--paper);
+		color: var(--text);
+		font-weight: 650;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		:global(html) {
-			scroll-behavior: auto;
-		}
+	.skip-link:focus {
+		transform: none;
 	}
 </style>

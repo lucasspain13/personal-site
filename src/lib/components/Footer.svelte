@@ -1,29 +1,62 @@
 <script lang="ts">
-	const year = new Date().getFullYear();
+	import { profile } from '$lib/content';
 
-	const socialLinks = [
-		{ name: 'GitHub', url: 'https://github.com/lucasspain13' },
-		{ name: 'LinkedIn', url: 'https://www.linkedin.com/in/lucas-spain-24189715a' },
-		{ name: 'Email', url: 'mailto:lnsjds@gmail.com' }
-	];
+	const year = new Date().getFullYear();
 </script>
 
-<footer class="border-t border-base-content">
-	<div class="wrap flex flex-col gap-8 py-10 md:flex-row md:items-end md:justify-between">
-		<div>
-			<p class="font-display text-lg font-medium">© {year} Lucas Spain</p>
-			<p class="meta mt-2 max-w-md normal-case tracking-normal opacity-60">
-				Made in Iowa. Set in Fraunces and IBM Plex Mono. Built with SvelteKit, Tailwind CSS, and
-				daisyUI. No trackers, no cookies.
-			</p>
-		</div>
-
-		<nav class="flex gap-6" aria-label="Social links">
-			{#each socialLinks as link}
-				<a href={link.url} target="_blank" rel="noopener noreferrer" class="meta lk">
-					{link.name} <span aria-hidden="true">↗</span>
-				</a>
-			{/each}
+<footer>
+	<div class="wrap">
+		<p>© {year} {profile.name}</p>
+		<nav aria-label="Elsewhere">
+			<a href={profile.github}>GitHub</a>
+			<a href={profile.linkedin}>LinkedIn</a>
+			<a href={`${profile.github}/personal-site`}>Site source</a>
+			<a href="#hero" class="mobile-top">Back to top</a>
 		</nav>
 	</div>
 </footer>
+
+<style>
+	footer {
+		padding-block: 1.25rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.94rem;
+	}
+
+	.wrap,
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wrap {
+		justify-content: space-between;
+		gap: 0.25rem 1.5rem;
+	}
+
+	nav {
+		gap: 0 1.1rem;
+	}
+
+	a {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		text-decoration-color: var(--field-border);
+	}
+
+	a:hover {
+		color: var(--accent);
+	}
+	.mobile-top {
+		display: none;
+	}
+
+	@media (max-width: 40rem) {
+		.mobile-top {
+			display: flex;
+		}
+	}
+</style>

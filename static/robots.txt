@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.lucas-spain.com/sitemap.xml
+Sitemap: https://lucas-spain.com/sitemap.xml

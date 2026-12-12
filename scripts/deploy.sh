@@ -41,15 +41,16 @@ aws s3 sync build/_app/ "s3://${BUCKET}/_app/" \
   --cache-control "${IMMUTABLE}" \
   --exclude ".DS_Store"
 
-# 5) Invalidate every non-hashed path so updated HTML / images / metadata go
-#    live, while leaving /_app/* alone — those are content-hashed immutable
-#    bundles, and evicting them from the edge would 404 lazy imports for
-#    clients still running the previous index.html. Build the path list
-#    dynamically so any new top-level file/dir is cache-busted automatically.
+# 5) Invalidate non-hashed paths so updated HTML, images, and metadata go
+#    live. Keep immutable bundles cached for clients with older HTML. Build
+#    the path list dynamically so new top-level files and directories are
+#    cache-busted automatically.
 INVALIDATION_PATHS=("/")
 # The resume PDF was removed from the site; keep evicting it so edge caches
 # (it shipped with a 30-day TTL) drop it. Safe to delete after August 2026.
 INVALIDATION_PATHS+=("/Lucas_Spain_Resume.pdf")
+# Evict the retired portrait even when an edge cached its immutable URL.
+INVALIDATION_PATHS+=("/_app/immutable/assets/portrait-2._As5Ivkd.jpeg")
 while IFS= read -r f; do
   INVALIDATION_PATHS+=("/$(basename "$f")")
 done < <(find build -maxdepth 1 -type f ! -name ".DS_Store")

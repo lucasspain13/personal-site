@@ -1,135 +1,146 @@
 <script lang="ts">
-	import { animateOnScroll } from '$lib/actions/animate';
-	import SectionHead from '$lib/components/SectionHead.svelte';
-
-	const experiences = [
-		{
-			title: 'Senior Software Engineer, AI Solutions Team',
-			company: 'John Deere',
-			period: '2025–present',
-			location: 'Moline, IL',
-			description:
-				'Building AI applications: coding agents, data-processing graphs, and deployed models across AI/ML frameworks and cloud services.',
-			achievements: [
-				'Developed applications integrating AI agents to assist with coding tasks.',
-				'Built complex LangGraph graphs for data processing and analysis.',
-				'Integrated OpenAI APIs and RAG techniques for better retrieval and responses.',
-				'Used embeddings and OpenSearch for efficient document retrieval.',
-				'Worked with specialized models, including Whisper for speech recognition.',
-				'Built frontend interfaces, managing data streams from React applications.',
-				'Used PostgreSQL for checkpointing and AWS for secrets, Lambda, and logging.'
-			],
-			technologies: [
-				'LangChain',
-				'LangGraph',
-				'LangServe',
-				'OpenAI API',
-				'RAG',
-				'OpenSearch',
-				'Whisper',
-				'React',
-				'PostgreSQL',
-				'Docker',
-				'AWS Lambda'
-			]
-		},
-		{
-			title: 'Software Engineer',
-			company: 'John Deere',
-			period: '2024–2025',
-			location: 'Moline, IL',
-			description:
-				'Built a full-stack web application with a React frontend and a Spring Boot backend.',
-			achievements: [
-				'Built React frontend features backed by a Spring Boot REST API.',
-				'Delivered full-stack features end to end, from UI to data layer.',
-				'Collaborated on a shared codebase using code review and CI/CD.'
-			],
-			technologies: ['React', 'Spring Boot', 'Java', 'TypeScript', 'JavaScript', 'REST APIs']
-		},
-		{
-			title: 'Information Technology Development Program (ITDP)',
-			company: 'John Deere',
-			period: '2022–2024',
-			location: 'Moline, IL',
-			description:
-				'Developed full-stack applications, managed cloud infrastructure, and owned site reliability, delivering features through secure coding, CI/CD, and infrastructure work.',
-			achievements: [
-				'Kept applications reliable through quality checks and infrastructure tuning (SRE).',
-				'Designed CI/CD pipelines using GitHub Actions and AWS.',
-				'Maintained zero exploitable application vulnerabilities through secure coding.',
-				'Shipped both frontend and backend features end to end.',
-				'Maintained scalable, cost-aware AWS infrastructure.'
-			],
-			technologies: [
-				'React',
-				'Spring (Java)',
-				'JavaScript',
-				'TypeScript',
-				'Python',
-				'AWS',
-				'GitHub Actions',
-				'Docker',
-				'Terraform',
-				'Playwright'
-			]
-		},
-		{
-			title: 'Graduate Teaching Assistant',
-			company: 'University of Iowa, Department of Computer Science',
-			period: '2021–2022',
-			location: 'Iowa City, IA',
-			description:
-				'Supported undergraduates in programming and logic by leading lab sections and giving feedback on their work.',
-			achievements: [
-				'Led lab sections to help students grasp programming and logical concepts.',
-				'Reviewed assignments and projects to give feedback that supported student growth.'
-			],
-			technologies: ['Python']
-		}
-	];
+	import { education, experience } from '$lib/content';
 </script>
 
-<section id="experience" class="py-20 md:py-28">
-	<div class="wrap">
-		<div use:animateOnScroll>
-			<SectionHead number="05" title="Experience" />
+<section id="experience" class="section" aria-labelledby="experience-heading">
+	<div class="wrap experience">
+		<div class="experience-intro">
+			<h2 id="experience-heading">Experience</h2>
+			<dl>
+				<div id="skills">
+					<dt>Current work</dt>
+					<dd>FastMCP, service integration, and agent deployment.</dd>
+				</div>
+				<div>
+					<dt>Education</dt>
+					<dd>{education.title}<br />{education.institution}, {education.year}</dd>
+				</div>
+			</dl>
 		</div>
 
 		<ol>
-			{#each experiences as experience}
-				<li
-					class="grid gap-4 border-b border-base-300 py-10 first:pt-0 lg:grid-cols-12 lg:gap-8"
-					use:animateOnScroll
-				>
-					<div class="lg:col-span-3">
-						<p class="meta text-primary">{experience.period}</p>
-						<p class="meta mt-1 opacity-60">{experience.location}</p>
-					</div>
-
-					<div class="lg:col-span-9">
-						<h3 class="font-display text-2xl font-medium md:text-3xl">{experience.title}</h3>
-						<p class="meta mt-1 opacity-60">{experience.company}</p>
-
-						<p class="mt-4 max-w-prose text-sm leading-relaxed opacity-90">
-							{experience.description}
-						</p>
-
-						<ul class="mt-4 max-w-prose space-y-1.5 text-sm leading-relaxed opacity-75">
-							{#each experience.achievements as achievement}
-								<li class="flex gap-3">
-									<span class="text-primary" aria-hidden="true">–</span>
-									<span>{achievement}</span>
-								</li>
-							{/each}
-						</ul>
-
-						<p class="meta mt-5 normal-case tracking-normal opacity-60">
-							stack: {experience.technologies.join(' · ')}
-						</p>
-					</div>
+			{#each experience as role (role.period)}
+				<li>
+					<p class="period">{role.period}</p>
+					<h3>{role.title}</h3>
+					<p class="organization">{role.organization}</p>
+					<p class="description">{role.summary}</p>
+					{#each role.details ?? [] as detail}
+						<p class="description additional">{detail}</p>
+					{/each}
 				</li>
 			{/each}
 		</ol>
 	</div>
 </section>
+
+<style>
+	section {
+		background: var(--tint);
+	}
+
+	.experience {
+		display: grid;
+		grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.42fr);
+		align-items: start;
+		gap: 2.25rem clamp(3rem, 9vw, 9rem);
+	}
+
+	.experience-intro {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	dl,
+	dd {
+		margin: 0;
+	}
+
+	dl {
+		display: grid;
+		gap: 1.15rem;
+	}
+
+	dt {
+		font-weight: 720;
+	}
+
+	dd,
+	.description,
+	.period {
+		color: var(--muted);
+	}
+
+	ol {
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 0.75rem;
+		padding-block: 1.35rem 1.65rem;
+		border-top: 1px solid var(--line);
+	}
+
+	li:last-child {
+		border-bottom: 1px solid var(--line);
+	}
+
+	h3 {
+		grid-column: 1;
+		grid-row: 1;
+		align-self: center;
+		font-size: clamp(1.4rem, 2.55vw, 1.94rem);
+	}
+
+	.period {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: center;
+		font-size: 0.9rem;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.organization {
+		margin-block-start: 0.4rem;
+		font-weight: 670;
+	}
+
+	.description {
+		grid-column: 1 / -1;
+		margin-block-start: 0.45rem;
+	}
+
+	.description.additional {
+		margin-block-start: 0.25rem;
+	}
+
+	@media (max-width: 52rem) {
+		.experience {
+			grid-template-columns: 1fr;
+		}
+
+		dl {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 31rem) {
+		dl,
+		li {
+			grid-template-columns: 1fr;
+		}
+
+		h3 {
+			grid-row: auto;
+			margin-block-start: 0.35rem;
+		}
+
+		.period {
+			grid-column: 1;
+		}
+	}
+</style>

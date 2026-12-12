@@ -1,88 +1,205 @@
 <script lang="ts">
+	import { profile } from '$lib/content';
 	import portrait from '$lib/images/portrait.png';
-
-	const socialLinks = [
-		{ name: 'GitHub', url: 'https://github.com/lucasspain13' },
-		{ name: 'LinkedIn', url: 'https://www.linkedin.com/in/lucas-spain-24189715a' },
-		{ name: 'Email', url: 'mailto:lnsjds@gmail.com' }
-	];
 </script>
 
-<section id="hero" class="relative border-b border-base-300">
-	<span class="reg-mark left-4 top-3" aria-hidden="true">+</span>
-	<span class="reg-mark right-4 top-3" aria-hidden="true">+</span>
-
-	<div class="wrap grid items-end gap-12 pb-16 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-16 lg:pb-24">
-		<div class="lg:col-span-7">
-			<p class="meta mb-6">
-				<span class="text-primary" aria-hidden="true">●</span>
-				Bettendorf, Iowa
-			</p>
-
-			<h1 class="wonk font-display text-[clamp(3.75rem,11vw,8.5rem)] font-medium leading-[0.92]">
-				Lucas Spain
-			</h1>
-
-			<h2 class="meta mt-5 text-primary">Software engineer specializing in generative AI</h2>
-
-			<p class="mt-8 max-w-xl text-lg leading-relaxed opacity-90">
-				I build web applications and AI agent systems: retrieval pipelines, LangGraph graphs, and
-				the interfaces in front of them. Four years shipping at John Deere, from the React frontend
-				down to the AWS bill.
-			</p>
-
-			<nav class="mt-10 flex flex-wrap gap-x-8 gap-y-3" aria-label="Quick links">
-				<a href="#projects" class="meta lk">↓ Project index</a>
-				<a href="#contact" class="meta lk">→ Get in touch</a>
-			</nav>
-
-			<p class="meta mt-6 opacity-60">
-				{#each socialLinks as link, i}
-					{#if i > 0}<span aria-hidden="true">&nbsp;/&nbsp;</span>{/if}
-					<a href={link.url} target="_blank" rel="noopener noreferrer" class="lk">{link.name}</a>
-				{/each}
-			</p>
+<section id="hero" aria-labelledby="hero-heading">
+	<div class="wrap introduction">
+		<div id="about" class="copy">
+			<h1 id="hero-heading">{profile.name}</h1>
+			<p class="role">{profile.title} at {profile.employer}</p>
+			<p class="summary">{profile.intro}</p>
+			<a class="work-link" href="#projects">
+				View my work
+				<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+					<path d="M10 3v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
+				</svg>
+			</a>
 		</div>
 
-		<div class="max-w-sm lg:col-span-5 lg:justify-self-end">
-			<img
-				src={portrait}
-				alt="Portrait of Lucas Spain"
-				width="1000"
-				fetchpriority="high"
-				class="plate aspect-[4/5] w-full object-cover"
-			/>
+		<div class="art">
+			<svg
+				class="signal"
+				viewBox="0 0 760 482"
+				aria-hidden="true"
+				preserveAspectRatio="xMidYMid slice"
+			>
+				<g fill="none" stroke="var(--signal)">
+					<path d="M1 114h139c82 0 97 132 177 132h442" />
+					<path d="M1 141h130c82 0 97 105 177 105h451" />
+					<path d="M1 168h123c80 0 97 78 178 78h457" />
+					<path d="M1 195h112c81 0 102 51 185 51h461" />
+					<path d="M1 220h103c85 0 109 26 192 26h463" />
+					<path d="M1 323h134c82 0 93-77 177-77h447" />
+					<path d="M1 350h140c82 0 93-104 178-104h440" />
+					<path d="M1 377h145c83 0 95-131 179-131h434" />
+				</g>
+				<g fill="var(--hero)" stroke="var(--signal-node)" stroke-width="1.35">
+					<circle cx="102" cy="114" r="3" />
+					<circle cx="82" cy="168" r="3" />
+					<circle cx="97" cy="220" r="3" />
+					<circle cx="116" cy="323" r="3" />
+					<circle cx="140" cy="377" r="3" />
+					<circle cx="317" cy="246" r="4" />
+					<circle cx="707" cy="246" r="4" />
+				</g>
+			</svg>
+			<img src={portrait} alt="Lucas Spain" width="1000" height="790" fetchpriority="high" />
 		</div>
 	</div>
 </section>
 
-<style lang="postcss">
-	.reg-mark {
-		@apply absolute select-none font-mono text-xs text-primary opacity-70;
+<style>
+	section {
+		--focus: var(--hero-text);
+		overflow: clip;
+		background: var(--hero);
+		color: var(--hero-text);
 	}
 
-	.plate {
-		border: 1px solid theme('colors.base-content' / 100%);
-		box-shadow: 10px 10px 0 0 theme('colors.base-content' / 12%);
+	section ::selection {
+		background: var(--hero-text);
+		color: var(--hero);
 	}
 
-	/* Fraunces ships SOFT and WONK variable axes; lean into them on hover. */
-	.wonk {
-		font-variation-settings:
-			'SOFT' 0,
-			'WONK' 0;
-		transition: font-variation-settings 0.5s ease;
+	.introduction {
+		display: grid;
+		grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+		align-items: stretch;
+		isolation: isolate;
+		min-height: 30.5rem;
 	}
 
-	.wonk:hover {
-		font-variation-settings:
-			'SOFT' 60,
-			'WONK' 1;
+	.copy {
+		z-index: 1;
+		align-self: center;
+		padding-block: 4.2rem 4.5rem;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.wonk {
-			transition: none;
+	h1 {
+		font-size: clamp(3.8rem, 7.55vw, 6rem);
+		font-weight: 720;
+		line-height: 0.98;
+	}
+
+	.role {
+		margin-block-start: 1.15rem;
+		font-size: clamp(1.1rem, 1.85vw, 1.45rem);
+		font-weight: 650;
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+
+	.summary {
+		max-width: 35ch;
+		margin-block-start: 1.2rem;
+		font-size: clamp(1.04rem, 1.65vw, 1.31rem);
+		line-height: 1.52;
+		color: var(--hero-muted);
+	}
+
+	.work-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 2.75rem;
+		margin-block-start: 1.45rem;
+		font-weight: 680;
+		text-decoration-color: var(--signal);
+	}
+
+	.work-link:hover {
+		text-decoration-color: currentColor;
+	}
+
+	.art {
+		position: relative;
+		inset-inline-start: -3%;
+		width: calc(103% + var(--gutter));
+		pointer-events: none;
+	}
+
+	.signal {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0.65;
+	}
+
+	img {
+		position: absolute;
+		inset: auto auto 0 11%;
+		width: 86%;
+		max-width: 40rem;
+		height: auto;
+		filter: grayscale(1) contrast(0.95);
+	}
+
+	@media (max-width: 62rem) {
+		.introduction {
+			min-height: 26rem;
+		}
+
+		img {
+			width: 104%;
+			inset-inline-start: 2%;
+			max-width: none;
+		}
+	}
+
+	@media (max-width: 45rem) {
+		.introduction {
+			display: block;
+		}
+
+		.copy {
+			padding-block: 2.45rem 0;
+		}
+
+		h1 {
+			font-size: clamp(3.05rem, 13vw, 5rem);
+		}
+
+		.role {
+			margin-block-start: 0.65rem;
+		}
+
+		.summary {
+			margin-block-start: 0.75rem;
+		}
+
+		.work-link {
+			margin-block-start: 0.6rem;
+		}
+
+		.art {
+			inset-inline-start: calc(-1 * var(--gutter));
+			width: calc(100% + 2 * var(--gutter));
+			height: clamp(11.75rem, 49vw, 17.5rem);
+			margin-block-start: -0.5rem;
+		}
+
+		.signal {
+			width: 98%;
+		}
+
+		img {
+			inset-inline-start: auto;
+			inset-inline-end: 2%;
+			width: min(74%, 25rem);
+			height: 107%;
+			object-fit: contain;
+			object-position: right bottom;
+		}
+	}
+	@media (max-width: 22rem) {
+		.copy {
+			padding-block-start: 2.1rem;
+		}
+
+		.role {
+			font-size: 1rem;
 		}
 	}
 </style>
